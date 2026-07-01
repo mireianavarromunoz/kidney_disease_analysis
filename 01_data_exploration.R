@@ -24,3 +24,25 @@ clean_data <- raw_data %>%
 clean_data %>% 
   select(Target, Age, Gender, BMI, Diabetes, Hypertension) %>% 
   tbl_summary(by = Target)
+
+# 6. Plot age distribution stratified by kidney health status
+ggplot(data = clean_data, aes(x = Age, fill = Target)) +
+  geom_density(alpha = 0.5) +
+  labs(
+    title = "Age Distribution by Kidney Health Status",
+    x = "Age (Years)",
+    y = "Density",
+    fill = "Health Status"
+  ) +
+  theme_minimal()
+
+# 7. Boxplot to compare Blood Pressure across health statuses
+ggplot(data = clean_data, aes(x = Target, y = Systolic_BP, fill = Target)) +
+  geom_boxplot(alpha = 0.7) +
+  labs(
+    title = "Systolic Blood Pressure by Kidney Health Status",
+    x = "Health Status",
+    y = "Systolic Blood Pressure (mmHg)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
